@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're invited: Investor Afternoon — Fyous</title>
+<meta name="description" content="Meet the team. See the machines. Experience PolyMorphic Moulding up close.">
+
+<style>
+/* =========================================================================
+   FYOUS DESIGN SYSTEM — Foundations
+   Colors, type, spacing, motion. CSS variables only.
+   ========================================================================= */
+
+@font-face {
+  font-family: "Founders Grotesk";
+  src: url("fonts/FoundersGrotesk-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OCR B";
+  src: url("fonts/OCR-B-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---------- Color: Brand core --------------------------------------- */
+  --fy-black:       #000000;
+  --fy-near-black:  #0A0A0A;
+  --fy-coal:        #141414;
+  --fy-graphite:    #1F1F1F;
+  --fy-iron:        #2B2B2B;
+  --fy-steel:       #4A4A4A;
+  --fy-aluminium:   #8A8A8A;
+  --fy-mist:        #BFBFBF;
+  --fy-bone:        #E6E6E6;
+  --fy-paper:       #F4F4F2;
+  --fy-white:       #FFFFFF;
+
+  /* ---------- Color: Accent — Polymorphic Teal ------------------------ */
+  --fy-teal:        #18C8A4;
+  --fy-teal-bright: #2EE3B8;
+  --fy-teal-deep:   #0E8A72;
+  --fy-teal-shade:  #07382D;
+  --fy-teal-wash:   rgba(24, 200, 164, 0.12);
+
+  /* ---------- Surfaces & semantic mapping ---------------------------- */
+  --fy-bg:          var(--fy-black);
+  --fy-fg-1:        var(--fy-white);
+  --fy-fg-2:        var(--fy-bone);
+  --fy-fg-3:        var(--fy-mist);
+  --fy-fg-4:        var(--fy-aluminium);
+  --fy-fg-mute:     var(--fy-steel);
+
+  /* ---------- Typography: Families ------------------------------------ */
+  --fy-font-display: "Founders Grotesk", "Neue Haas Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --fy-font-body:    "Founders Grotesk", "Neue Haas Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --fy-font-mono:    "OCR B", "OCR-B", "IBM Plex Mono", "Courier New", monospace;
+
+  /* ---------- Typography: Scale -------------------------------------- */
+  --fy-size-3xs:    10px;
+  --fy-size-2xs:    11px;
+  --fy-size-xs:     12px;
+  --fy-size-sm:     14px;
+  --fy-size-base:   16px;
+  --fy-size-md:     18px;
+  --fy-size-lg:     22px;
+  --fy-size-xl:     28px;
+  --fy-size-2xl:    36px;
+  --fy-size-3xl:    48px;
+  --fy-size-5xl:    88px;
+  --fy-size-display:160px;
+
+  /* ---------- Typography: Line height + tracking --------------------- */
+  --fy-lh-tight:    0.95;
+  --fy-lh-snug:     1.08;
+  --fy-lh-base:     1.32;
+
+  --fy-track-tight: -0.02em;
+  --fy-track-base:  -0.01em;
+  --fy-track-mono:  0.04em;
+  --fy-track-caps:  0.12em;
+
+  /* ---------- Spacing (4px base) ------------------------------------- */
+  --fy-space-1:   4px;
+  --fy-space-2:   8px;
+  --fy-space-3:   12px;
+  --fy-space-4:   16px;
+  --fy-space-5:   24px;
+  --fy-space-6:   32px;
+  --fy-space-7:   48px;
+  --fy-space-8:   64px;
+  --fy-space-9:   96px;
+  --fy-space-10:  128px;
+  --fy-space-11:  192px;
+
+  /* ---------- Radii --------------------------------------------------- */
+  --fy-radius-1:  2px;
+  --fy-radius-2:  4px;
+  --fy-radius-pill: 999px;
+
+  /* ---------- Shadows ------------------------------------------------- */
+  --fy-glow-teal:    0 0 0 1px var(--fy-teal), 0 0 24px rgba(46, 227, 184, 0.45);
+  --fy-glow-teal-sm: 0 0 0 1px var(--fy-teal), 0 0 12px rgba(46, 227, 184, 0.35);
+
+  /* ---------- Motion -------------------------------------------------- */
+  --fy-ease-out:    cubic-bezier(0.22, 0.61, 0.36, 1);
+  --fy-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --fy-ease-mech:   cubic-bezier(0.83, 0, 0.17, 1);
+  --fy-dur-fast:    140ms;
+  --fy-dur-base:    220ms;
+
+  /* ---------- Layout -------------------------------------------------- */
+  --fy-content-max: 1440px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Founders Grotesk Regular is the only weight shipped — kill synthesis so
+   browsers don't fake-bold headings. */
+:where(html, body, h1, h2, h3, h4, h5, h6, strong, b, th) {
+  font-weight: 400;
+  font-synthesis: none;
+  -webkit-font-synthesis: none;
+}
+
+body {
+  background: var(--fy-bg);
+  color: var(--fy-fg-2);
+  font-family: var(--fy-font-body);
+  font-size: var(--fy-size-base);
+  line-height: var(--fy-lh-base);
+  letter-spacing: var(--fy-track-base);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: var(--fy-teal); text-decoration: none; }
+a:hover { color: var(--fy-teal-bright); }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--fy-teal);
+  outline-offset: 3px;
+}
+
+img { max-width: 100%; display: block; }
+
+.fy-h2 {
+  font-family: var(--fy-font-display);
+  font-size: var(--fy-size-3xl);
+  line-height: var(--fy-lh-snug);
+  letter-spacing: var(--fy-track-tight);
+  font-weight: 400;
+}
+
+.fy-body-lg {
+  font-family: var(--fy-font-body);
+  font-size: var(--fy-size-md);
+  line-height: var(--fy-lh-base);
+  color: var(--fy-fg-2);
+}
+
+.fy-eyebrow {
+  font-family: var(--fy-font-mono);
+  font-size: var(--fy-size-2xs);
+  letter-spacing: var(--fy-track-caps);
+  text-transform: uppercase;
+  color: var(--fy-fg-3);
+}
+
+.fy-mono {
+  font-family: var(--fy-font-mono);
+  font-size: var(--fy-size-xs);
+  letter-spacing: var(--fy-track-mono);
+  color: var(--fy-fg-3);
+}
+
+.fy-mono-sm {
+  font-family: var(--fy-font-mono);
+  font-size: var(--fy-size-2xs);
+  letter-spacing: var(--fy-track-mono);
+  color: var(--fy-fg-4);
+  text-transform: uppercase;
+}
+
+@keyframes fy-glow-drift { 0% { opacity: 0.5; } 50% { opacity: 0.85; } 100% { opacity: 0.5; } }
+
+/* =========================================================================
+   Layout
+   ========================================================================= */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-glow {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 55%;
+  background: radial-gradient(ellipse at 20% 20%, var(--fy-teal-shade) 0%, transparent 60%);
+  opacity: 0.9;
+  pointer-events: none;
+  animation: fy-glow-drift 8s var(--fy-ease-in-out) infinite;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 20px 40px;
+  gap: var(--fy-space-6);
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--fy-space-4);
+  flex-wrap: wrap;
+}
+
+.hero-logo { height: 36px; width: auto; }
+
+.hero-rsvp-label { color: var(--fy-teal); white-space: nowrap; }
+
+.hero-flag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-flag-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--fy-teal);
+  box-shadow: 0 0 8px var(--fy-teal-bright);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.hero-heading {
+  font-family: var(--fy-font-display);
+  font-size: clamp(32px, 9vw, 76px);
+  line-height: var(--fy-lh-tight);
+  letter-spacing: var(--fy-track-tight);
+  color: var(--fy-fg-1);
+  font-weight: 400;
+}
+
+.hero-datetime {
+  display: flex;
+  gap: var(--fy-space-4);
+}
+
+.hero-datetime-bar {
+  width: 2px;
+  background: var(--fy-teal);
+  flex-shrink: 0;
+}
+
+.hero-datetime-text {
+  font-family: var(--fy-font-mono);
+  color: var(--fy-fg-2);
+  line-height: 1.7;
+  text-transform: uppercase;
+  letter-spacing: var(--fy-track-mono);
+  font-size: var(--fy-size-sm);
+}
+
+.hero-copy > p + p { margin-top: var(--fy-space-3); }
+.hero-copy { display: flex; flex-direction: column; gap: 4px; }
+.hero-copy .fy-body-lg:first-child { margin-bottom: var(--fy-space-2); }
+
+.hero-cta-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fy-space-5);
+  align-items: flex-start;
+}
+
+.fy-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--fy-teal);
+  color: var(--fy-black);
+  font-family: var(--fy-font-mono);
+  font-size: var(--fy-size-xs);
+  letter-spacing: var(--fy-track-caps);
+  text-transform: uppercase;
+  padding: 16px 28px;
+  border-radius: var(--fy-radius-pill);
+  width: fit-content;
+  transition: box-shadow var(--fy-dur-base) var(--fy-ease-mech), transform var(--fy-dur-fast) var(--fy-ease-mech);
+}
+.fy-cta:hover { box-shadow: var(--fy-glow-teal); color: var(--fy-black); }
+.fy-cta:active { transform: translateY(1px); background: var(--fy-teal-deep); }
+
+.hero-confirm-link { line-height: 1.6; }
+
+.hero-media {
+  position: relative;
+  z-index: 2;
+  height: 46vh;
+  min-height: 220px;
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  filter: grayscale(35%) contrast(1.05) brightness(0.75);
+}
+
+.hero-media-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.45) 100%),
+    linear-gradient(0deg, rgba(0,0,0,0.35) 0%, transparent 30%);
+  pointer-events: none;
+}
+
+/* ---------- RSVP section ------------------------------------------- */
+
+.rsvp-section {
+  padding: var(--fy-space-8) var(--fy-space-5) var(--fy-space-8);
+  border-top: 1px solid var(--fy-graphite);
+  scroll-margin-top: 16px;
+}
+
+.rsvp-inner {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.rsvp-eyebrow { display: block; margin-bottom: var(--fy-space-4); color: var(--fy-teal); }
+
+.rsvp-heading { color: var(--fy-fg-1); margin-bottom: var(--fy-space-6); }
+
+.rsvp-card {
+  background: var(--fy-paper);
+  border: 1px solid var(--fy-graphite);
+  border-radius: var(--fy-radius-2);
+  padding: var(--fy-space-5);
+}
+
+.hs-form-frame label { font-family: var(--fy-font-mono) !important; font-size: var(--fy-size-2xs) !important; letter-spacing: var(--fy-track-caps) !important; text-transform: uppercase !important; color: var(--fy-steel) !important; }
+.hs-form-frame input, .hs-form-frame textarea, .hs-form-frame select {
+  background: var(--fy-white) !important; border: 1px solid #D6D6D2 !important; border-radius: var(--fy-radius-1) !important;
+  color: var(--fy-black) !important; font-family: var(--fy-font-body) !important;
+}
+.hs-form-frame input:focus, .hs-form-frame textarea:focus { border-color: var(--fy-teal) !important; box-shadow: var(--fy-glow-teal-sm) !important; outline: none !important; }
+.hs-form-frame button, .hs-form-frame input[type="submit"] {
+  background: var(--fy-teal) !important; color: var(--fy-black) !important; border: none !important; border-radius: var(--fy-radius-pill) !important;
+  font-family: var(--fy-font-mono) !important; letter-spacing: var(--fy-track-caps) !important; text-transform: uppercase !important;
+  padding: 14px 28px !important; font-size: var(--fy-size-xs) !important;
+}
+
+.site-footer {
+  border-top: 1px solid var(--fy-graphite);
+  padding: var(--fy-space-6) 0;
+  text-align: center;
+}
+
+/* =========================================================================
+   Breakpoints — 390 (mobile) is the base above; scale up from here.
+   ========================================================================= */
+
+@media (min-width: 560px) {
+  .hero-content { padding: 32px 40px 48px; }
+  .rsvp-section { padding: var(--fy-space-9) var(--fy-space-6) var(--fy-space-9); }
+}
+
+@media (min-width: 700px) {
+  .hero-cta-row { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; }
+  .rsvp-card { padding: var(--fy-space-6); }
+}
+
+@media (min-width: 1024px) {
+  .hero { flex-direction: row; min-height: 100vh; padding: 40px 0 40px 48px; gap: var(--fy-space-7); }
+  .hero-glow { width: 55%; height: 100%; }
+
+  .hero-content {
+    flex: 1;
+    min-width: 0;
+    padding: 0 48px 0 0;
+    justify-content: space-between;
+  }
+
+  .hero-middle { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: var(--fy-space-9) 0; gap: var(--fy-space-5); }
+
+  .hero-cta-row { flex-direction: column; align-items: flex-start; }
+  .hero-confirm-link { align-self: flex-end; text-align: right; }
+
+  .hero-media { flex: 0 0 38%; height: auto; align-self: stretch; }
+
+  .rsvp-section { padding: var(--fy-space-11) var(--fy-space-6) var(--fy-space-10); }
+  .rsvp-card { padding: var(--fy-space-7); }
+}
+
+@media (min-width: 1024px) and (max-height: 700px) {
+  .hero { min-height: auto; }
+}
+
+/* Below ~1280px the content column is too narrow for the headline at full
+   size on one line each — let it wrap naturally rather than clip. */
+@media (min-width: 1280px) {
+  .hero-heading { white-space: nowrap; }
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+
+  <div class="hero-content">
+    <div class="hero-top">
+      <img class="hero-logo" src="images/fyous-logo.png" alt="Fyous">
+      <span class="fy-mono-sm hero-rsvp-label">RSVP ASAP</span>
+    </div>
+
+    <div class="hero-middle">
+      <div class="hero-flag">
+        <span class="hero-flag-dot"></span>
+        <span class="fy-eyebrow" style="color: var(--fy-teal);">Investor Event</span>
+      </div>
+
+      <h1 class="hero-heading">You're invited:<br>Investor Afternoon.</h1>
+
+      <div class="hero-datetime">
+        <div class="hero-datetime-bar"></div>
+        <div class="hero-datetime-text">
+          Friday 11 September<br>14:00–18:00<br>30 Oak Street, Sheffield<br>S8 9UB
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="fy-body-lg">Meet the team. See the machines. <br>Experience PolyMorphic Moulding up close.</p>
+        <p class="fy-body-lg" style="color: var(--fy-fg-1);">Street food and drinks provided.</p>
+        <p class="fy-body-lg">Casual dress. RSVP ASAP.</p>
+      </div>
+
+      <div class="hero-cta-row">
+        <a href="#rsvp" class="fy-cta">RSVP Now <span>→</span></a>
+        <a href="#rsvp" class="fy-mono-sm hero-confirm-link">Confirm your place<br>below</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-media">
+    <img src="images/facility-photo.jpg" alt="Fyous facility">
+    <div class="hero-media-overlay"></div>
+  </div>
+</section>
+
+<section id="rsvp" class="rsvp-section">
+  <div class="rsvp-inner">
+    <span class="fy-eyebrow rsvp-eyebrow">RSVP</span>
+    <h2 class="fy-h2 rsvp-heading">Confirm your place.</h2>
+
+    <div class="rsvp-card">
+      <div class="hs-form-frame" data-region="eu1" data-form-id="aa35f3ac-edcd-4e57-939a-5d0437985adf" data-portal-id="144713036"></div>
+      <script src="https://js-eu1.hsforms.net/forms/embed/144713036.js" defer></script>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <span class="fy-mono-sm">2026 Fyous.</span>
+</footer>
+
+</body>
+</html>
